@@ -75,7 +75,7 @@
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
-  padding: 3rem 0; /* Giảm nhẹ padding section từ 4rem xuống 3rem */
+  padding: clamp(3.75rem, 5vw, 5.25rem) 0;
 }
 
 .magazine-gallery-section .section-header p {
@@ -277,6 +277,17 @@
   margin: 4rem auto;
   max-width: 60%;
   opacity: 0.4;
+}
+
+/* ========== MAGAZINE THANK YOU SECTION ========== */
+.magazine-thankyou-section {
+  padding: clamp(3.5rem, 5vw, 5rem) 0 clamp(2.5rem, 4vw, 3.5rem);
+}
+
+@media (max-width: 768px) {
+  .magazine-thankyou-section {
+    padding: 3rem 0 2rem;
+  }
 }
 
 /* Final Thank You Header */

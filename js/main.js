@@ -146,8 +146,8 @@ document.addEventListener('DOMContentLoaded', function() {
   
   // ========== INTERSECTION OBSERVER FOR ANIMATIONS ==========
   const observerOptions = {
-    threshold: 0.1,
-    rootMargin: '0px 0px -50px 0px'
+    threshold: 0.06,
+    rootMargin: '0px 0px -30px 0px'
   };
   
   const observer = new IntersectionObserver(function(entries) {

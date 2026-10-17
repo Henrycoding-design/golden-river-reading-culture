@@ -102,7 +102,7 @@ a:hover {
 
 /* Section Spacing */
 section {
-  padding: 4rem 0;
+  padding: clamp(4.25rem, 5.5vw, 5.5rem) 0;
 }
 
 /* Hero Sections */
@@ -303,25 +303,45 @@ img {
   outline-offset: 2px;
 }
 
-/* Animations */
 @keyframes fadeIn {
   from {
     opacity: 0;
-    transform: translateY(30px);
+    transform: translate3d(0, 16px, 0);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: translate3d(0, 0, 0);
   }
 }
 
-/* Only applies the animation on screens 768px wide or larger */
-@media (min-width: 768px) {
+@keyframes fadeInMobile {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.fade-in {
+  opacity: 0; /* prevents a visible frame before the animation starts */
+  animation: fadeIn 1.1s cubic-bezier(0.33, 1, 0.68, 1) forwards;
+  will-change: opacity, transform;
+}
+
+@media (max-width: 768px) {
   .fade-in {
-    animation: fadeIn 1.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
-    will-change: opacity, transform;
-    backface-visibility: hidden;
-    -webkit-font-smoothing: antialiased;
+    animation: fadeInMobile 0.65s cubic-bezier(0.33, 1, 0.68, 1) forwards;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fade-in {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
   }
 }
 
@@ -343,7 +363,7 @@ img {
   }
   
   section {
-    padding: 2rem 0;
+    padding: clamp(2.75rem, 5vw, 3.5rem) 0;
   }
 }
 
