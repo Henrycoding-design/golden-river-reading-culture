@@ -78,6 +78,15 @@
   padding: clamp(3.75rem, 5vw, 5.25rem) 0;
 }
 
+[data-theme="dark"] .magazine-gallery-section {
+  background-image:     
+    radial-gradient(
+      circle,
+      rgba(15, 23, 42, 0) 40%,
+      rgba(15, 23, 42, 0.25) 100%
+    ), url(../assets/public/magazine_lib.jpg);
+}
+
 .magazine-gallery-section .section-header p {
   color: #2D3134;
 }

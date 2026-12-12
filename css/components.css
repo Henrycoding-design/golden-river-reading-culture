@@ -150,7 +150,8 @@
 
 .hero .btn-secondary:hover {
   background: #ffffff;
-  color: var(--text-primary);
+  /* Text color is not --primary-color here since it changed to white on dark mode, hidding the text since white text on white bg. */
+  color: var(--bg-card);
   border-color: #ffffff;
   transform: translateY(-2px);
   box-shadow: 0 6px 22px rgba(255, 255, 255, 0.35);
@@ -400,6 +401,16 @@
   padding: clamp(3.75rem, 5vw, 5.25rem) 0;
 }
 
+[data-theme="dark"] .latest-magazines-section {
+  background-image: 
+    radial-gradient(
+      circle,
+      rgba(15, 23, 42, 0) 40%,
+      rgba(15, 23, 42, 0.25) 100%
+    ),
+    url(../assets/public/latest_magazine.webp);
+}
+
 .latest-magazines-showcase {
   display: grid;
   grid-template-columns: 1fr;
@@ -593,6 +604,16 @@
   background-position: center;
   background-repeat: no-repeat;
   padding: clamp(3.75rem, 5vw, 5.25rem) 0;
+}
+
+[data-theme="dark"] .updates-section {
+  background-image: 
+    radial-gradient(
+      circle,
+      rgba(15, 23, 42, 0) 40%,
+      rgba(15, 23, 42, 0.25) 100%
+    ),
+    url(../assets/public/new_updates.jpg);
 }
 
 /* Biến đổi từ 2 cột sang 4 cột trên desktop để item nhỏ lại */
@@ -1487,7 +1508,7 @@
 
 .latest-magazines-section .section-header p {
   color: var(--bg-primary);
-  font-size: 1.15rem;
+  /* font-size: 1.15rem; */
   max-width: 700px;
   margin: 0 auto;
 }
